@@ -8,6 +8,8 @@ services:
       - MEASUREMENT_LOG_DIR=/data/measurements
     volumes:
       - ./measurements:/data/measurements
+      # Live device list of the host: instruments plugged in after the start (USB serial) are found
+      - /dev:/dev
       # Bluetooth service of the host, to scan for instruments from the dashboard
       - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
     # Host networking so the API fallback scan sees the real LAN instead of the Docker bridge subnet;
