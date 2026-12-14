@@ -4,6 +4,7 @@
     import PlanPlot, { type PlanTrack } from '../components/plots/PlanPlot.svelte';
     import TimePlot, { type TimeSeries } from '../components/plots/TimePlot.svelte';
     import SyncPanel from '../components/SyncPanel.svelte';
+    import Icon from '../components/ui/Icon.svelte';
     import Button from '../components/ui/Button.svelte';
     import Panel from '../components/ui/Panel.svelte';
     import Tag from '../components/ui/Tag.svelte';
@@ -61,6 +62,8 @@
         return { text: 'Never seen', tone: 'neutral' };
     }
 
+    const syncUrl = `http://${location.hostname}:8060/`;
+
     let streamUrl = $derived.by(() => {
         const base = apiBase();
         const http = /^https?:\/\//.test(base) ? base : `${location.protocol}//${location.host}${base}`;
@@ -93,6 +96,15 @@
 {/snippet}
 
 <div class="space-y-4">
+    <!-- separate service on the same machine (gnss-sync): logger state and synchronized jobs -->
+    <a href={syncUrl} class="panel flex items-center gap-3 px-3 py-3 hover:bg-surface-2">
+        <span class="min-w-0 flex-1">
+            <span class="block font-semibold">GNSS logger and time sync</span>
+            <span class="block text-xs text-muted">Is the logger recording? Synchronized measurements by speed profile</span>
+        </span>
+        <Icon name="chevronRight" size={18} />
+    </a>
+
     <Panel title="External sensors" flush>
         {#snippet actions()}<span class="text-xs text-muted">Appear automatically when they stream positions</span>{/snippet}
         {#if !sensorStore.loaded}
