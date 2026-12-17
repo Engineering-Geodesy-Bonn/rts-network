@@ -3,6 +3,7 @@
     import { api, apiBase, download } from '../api';
     import PlanPlot, { type PlanTrack } from '../components/plots/PlanPlot.svelte';
     import TimePlot, { type TimeSeries } from '../components/plots/TimePlot.svelte';
+    import GnssLogger from '../components/GnssLogger.svelte';
     import SyncPanel from '../components/SyncPanel.svelte';
     import Icon from '../components/ui/Icon.svelte';
     import Button from '../components/ui/Button.svelte';
@@ -96,11 +97,12 @@
 {/snippet}
 
 <div class="space-y-4">
-    <!-- separate service on the same machine (gnss-sync): logger state and synchronized jobs -->
+    <!-- separate service on the same machine (gnss-sync): logger state, start/stop and synchronized jobs -->
+    <GnssLogger />
     <a href={syncUrl} class="panel flex items-center gap-3 px-3 py-3 hover:bg-surface-2">
         <span class="min-w-0 flex-1">
-            <span class="block font-semibold">GNSS logger and time sync</span>
-            <span class="block text-xs text-muted">Is the logger recording? Synchronized measurements by speed profile</span>
+            <span class="block font-semibold">GNSS time sync</span>
+            <span class="block text-xs text-muted">Measurements synchronized by speed profile, logger details</span>
         </span>
         <Icon name="chevronRight" size={18} />
     </a>

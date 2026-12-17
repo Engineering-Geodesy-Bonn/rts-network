@@ -1,5 +1,6 @@
 <!-- Measure: problems and the station table with live values and actions. Plots are on the Plot tab. -->
 <script lang="ts">
+    import GnssLogger from '../components/GnssLogger.svelte';
     import Problems from '../components/Problems.svelte';
     import SensorStrip from '../components/SensorStrip.svelte';
     import StationTable, { type StationEntry } from '../components/StationTable.svelte';
@@ -51,6 +52,7 @@
 {:else}
     <div class="space-y-3">
         <Problems />
+        <GnssLogger compact />
         <SensorStrip />
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
